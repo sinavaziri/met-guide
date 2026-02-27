@@ -97,7 +97,7 @@ export default function BottomNav() {
             >
               {/* Active indicator dot */}
               {isActive && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-0.5 bg-met-red dark:bg-met-gold-light rounded-full" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-met-red dark:bg-met-gold-light rounded-full" />
               )}
               {tab.icon(isActive)}
               <span className={`text-[10px] font-medium ${isActive ? 'text-met-red dark:text-met-gold-light' : 'text-stone-400 dark:text-neutral-500'}`}>
