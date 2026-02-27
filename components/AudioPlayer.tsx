@@ -27,13 +27,14 @@ export default function AudioPlayer() {
   const progressPercent = duration > 0 ? (progress / duration) * 100 : 0;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-stone-200 
-                    shadow-lg shadow-stone-200/50 safe-area-bottom">
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-met-charcoal
+                    border-t border-stone-200 dark:border-neutral-800
+                    shadow-lg shadow-stone-200/50 dark:shadow-black/50 safe-area-bottom">
       <div className="max-w-md mx-auto">
         {/* Progress bar */}
-        <div className="h-1 bg-stone-200">
-          <div 
-            className="h-full bg-amber-500 transition-all duration-200"
+        <div className="h-0.5 bg-stone-200 dark:bg-neutral-800">
+          <div
+            className="h-full bg-met-red dark:bg-met-gold transition-all duration-200"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -43,8 +44,8 @@ export default function AudioPlayer() {
           <button
             onClick={() => isPlaying ? pause() : resume()}
             disabled={isLoading}
-            className="w-12 h-12 bg-stone-900 text-white rounded-full flex items-center 
-                       justify-center hover:bg-stone-800 active:scale-95 transition-all
+            className="w-12 h-12 bg-stone-900 dark:bg-neutral-100 text-white dark:text-met-charcoal rounded-full flex items-center
+                       justify-center hover:bg-stone-800 dark:hover:bg-neutral-200 active:scale-95 transition-all
                        disabled:opacity-50 disabled:cursor-wait flex-shrink-0"
             aria-label={isPlaying ? 'Pause' : 'Play'}
           >
@@ -68,7 +69,7 @@ export default function AudioPlayer() {
               href={`/objects/${currentTrack.objectId}`}
               className="block"
             >
-              <p className="font-medium text-stone-900 truncate text-sm hover:text-stone-700">
+              <p className="font-medium text-stone-900 dark:text-neutral-100 truncate text-sm hover:text-stone-700 dark:hover:text-neutral-300">
                 {currentTrack.title}
               </p>
             </Link>
@@ -76,7 +77,7 @@ export default function AudioPlayer() {
             {error ? (
               <p className="text-xs text-red-500">{error}</p>
             ) : (
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-stone-500 dark:text-neutral-400">
                 {formatTime(progress)} / {formatTime(duration)}
               </p>
             )}
@@ -86,7 +87,8 @@ export default function AudioPlayer() {
           <button
             onClick={stop}
             className="w-10 h-10 rounded-full flex items-center justify-center
-                       text-stone-400 hover:text-stone-600 hover:bg-stone-100 
+                       text-stone-400 dark:text-neutral-500 hover:text-stone-600 dark:hover:text-neutral-300
+                       hover:bg-stone-100 dark:hover:bg-neutral-800
                        transition-colors flex-shrink-0"
             aria-label="Close player"
           >
