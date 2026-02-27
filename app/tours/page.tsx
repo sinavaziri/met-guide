@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import useSWR from 'swr';
 import { useRouter } from 'next/navigation';
+import { MapPin } from 'lucide-react';
 
 interface PreviewObject {
   objectID: number;
@@ -153,7 +154,7 @@ export default function ToursPage() {
             </div>
           ) : data?.tours.length === 0 ? (
             <div className="text-center py-12 text-stone-500">
-              <div className="text-4xl mb-3">🗺️</div>
+              <MapPin className="w-10 h-10 text-stone-400 dark:text-neutral-500 mb-3 mx-auto" strokeWidth={1.5} />
               <p>No tours available yet.</p>
             </div>
           ) : (
