@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { Frame, Landmark, Pyramid, Sword, Flag, Columns, Crown, Paintbrush, Camera as CameraIcon, Music, Search as SearchIcon } from 'lucide-react';
 
 const MET_API_BASE = 'https://collectionapi.metmuseum.org/public/collection/v1';
 
@@ -16,16 +17,16 @@ interface SearchResult {
 }
 
 const DEPARTMENTS = [
-  { name: 'European Paintings', emoji: '🖼️' },
-  { name: 'Asian Art', emoji: '🏮' },
-  { name: 'Egyptian Art', emoji: '🏺' },
-  { name: 'Arms and Armor', emoji: '⚔️' },
-  { name: 'American Wing', emoji: '🗽' },
-  { name: 'Greek and Roman Art', emoji: '🏛️' },
-  { name: 'Medieval Art', emoji: '👑' },
-  { name: 'Modern Art', emoji: '🎨' },
-  { name: 'Photography', emoji: '📸' },
-  { name: 'Musical Instruments', emoji: '🎻' },
+  { name: 'European Paintings', icon: <Frame className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'Asian Art', icon: <Landmark className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'Egyptian Art', icon: <Pyramid className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'Arms and Armor', icon: <Sword className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'American Wing', icon: <Flag className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'Greek and Roman Art', icon: <Columns className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'Medieval Art', icon: <Crown className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'Modern Art', icon: <Paintbrush className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'Photography', icon: <CameraIcon className="w-6 h-6" strokeWidth={1.5} /> },
+  { name: 'Musical Instruments', icon: <Music className="w-6 h-6" strokeWidth={1.5} /> },
 ];
 
 export default function SearchPage() {
@@ -174,7 +175,7 @@ export default function SearchPage() {
         {!searched && (
           <div className="space-y-6">
             <div>
-              <p className="text-sm text-stone-400 dark:text-neutral-500 mb-3">Try searching for:</p>
+              <p className="museum-label mb-3">Suggestions</p>
               <div className="flex flex-wrap gap-2">
                 {['Monet', 'Van Gogh', 'Egyptian', 'Rembrandt', 'Japanese', 'Impressionist', 'Medieval armor'].map(
                   (suggestion) => (
@@ -208,7 +209,7 @@ export default function SearchPage() {
                                transition-all active:scale-95 text-left
                                border border-stone-100 dark:border-neutral-800 hover:border-met-gold dark:hover:border-met-gold"
                   >
-                    <span className="text-2xl">{dept.emoji}</span>
+                    <span className="text-stone-600 dark:text-neutral-300">{dept.icon}</span>
                     <span className="text-sm font-medium text-stone-700 dark:text-neutral-200">
                       {dept.name}
                     </span>
@@ -229,7 +230,7 @@ export default function SearchPage() {
         {/* Results */}
         {searched && !isLoading && results.length === 0 && !error && (
           <div className="text-center py-12">
-            <div className="text-4xl mb-3">🔍</div>
+            <SearchIcon className="w-10 h-10 text-stone-400 dark:text-neutral-500 mb-3 mx-auto" strokeWidth={1.5} />
             <h3 className="font-semibold text-stone-900 dark:text-neutral-100 mb-2">No results found</h3>
             <p className="text-sm text-stone-500 dark:text-neutral-400">
               Try different keywords or a broader search term.
