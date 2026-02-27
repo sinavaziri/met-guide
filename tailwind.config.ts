@@ -17,6 +17,9 @@ const config: Config = {
         'met-charcoal': '#1C1917',
         'met-espresso': '#292524',
       },
+      lineHeight: {
+        'narration': '1.7',
+      },
     },
   },
   plugins: [],

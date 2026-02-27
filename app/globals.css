@@ -11,6 +11,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-fraunces), Georgia, serif;
+    letter-spacing: -0.02em;
   }
 
   /* Prevent overscroll bounce on iOS */
@@ -87,6 +88,7 @@
   /* Museum label styling */
   .museum-label {
     font-size: 11px;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-variant: small-caps;
