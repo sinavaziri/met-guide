@@ -35,7 +35,7 @@ describe('SearchPage', () => {
   it('should render search input and suggestions', () => {
     render(<SearchPage />);
     expect(screen.getByPlaceholderText('Search by artist, title, keyword...')).toBeInTheDocument();
-    expect(screen.getByText('Try searching for:')).toBeInTheDocument();
+    expect(screen.getByText('Suggestions')).toBeInTheDocument();
     expect(screen.getByText('Monet')).toBeInTheDocument();
     expect(screen.getByText('Van Gogh')).toBeInTheDocument();
   });
