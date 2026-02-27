@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { getFavorites, getRecentlyViewed, toggleFavorite, SavedArtwork } from '@/lib/favorites';
+import { Heart, Clock } from 'lucide-react';
 
 export default function FavoritesPage() {
   const router = useRouter();
@@ -52,7 +53,7 @@ export default function FavoritesPage() {
                 : 'bg-stone-100 dark:bg-neutral-900 text-stone-600 dark:text-neutral-400 hover:bg-stone-150 dark:hover:bg-neutral-800'
             }`}
           >
-            ❤️ Favorites ({favorites.length})
+            <><Heart className="w-4 h-4 inline mr-1" strokeWidth={1.5} /> Favorites ({favorites.length})</>
           </button>
           <button 
             onClick={() => setTab('recent')} 
@@ -62,7 +63,7 @@ export default function FavoritesPage() {
                 : 'bg-stone-100 dark:bg-neutral-900 text-stone-600 dark:text-neutral-400 hover:bg-stone-150 dark:hover:bg-neutral-800'
             }`}
           >
-            🕐 Recent ({recent.length})
+            <><Clock className="w-4 h-4 inline mr-1" strokeWidth={1.5} /> Recent ({recent.length})</>
           </button>
         </div>
 
@@ -70,9 +71,10 @@ export default function FavoritesPage() {
           <div className="text-center py-16 px-4">
             <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-met-gold/10 dark:bg-met-gold/20
                             flex items-center justify-center">
-              <span className="text-4xl">
-                {tab === 'favorites' ? '❤️' : '🕐'}
-              </span>
+              {tab === 'favorites'
+                ? <Heart className="w-10 h-10 text-met-red dark:text-met-gold" strokeWidth={1.5} />
+                : <Clock className="w-10 h-10 text-met-gold" strokeWidth={1.5} />
+              }
             </div>
             <h3 className="text-lg font-semibold text-stone-900 dark:text-neutral-100 mb-2">
               {tab === 'favorites' ? 'No favorites yet' : 'No recently viewed'}
