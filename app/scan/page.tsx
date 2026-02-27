@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import imageCompression from 'browser-image-compression';
+import { Camera, Search, AlertTriangle, HelpCircle, Check } from 'lucide-react';
 
 interface AnalysisResult {
   probableTitle: string | null;
@@ -186,7 +187,7 @@ export default function ScanPage() {
             <div className="text-center py-8">
               <div className="w-24 h-24 bg-met-red/10 dark:bg-met-gold/20
                               rounded-3xl mx-auto mb-6 flex items-center justify-center">
-                <span className="text-5xl">📷</span>
+                <Camera className="w-12 h-12 text-met-red dark:text-met-gold" strokeWidth={1.5} />
               </div>
               <h2 className="text-2xl font-bold text-stone-900 mb-2">
                 Identify Art
@@ -218,19 +219,19 @@ export default function ScanPage() {
             </div>
 
             {/* Tips */}
-            <div className="bg-stone-50 dark:bg-neutral-900 rounded-2xl p-5 space-y-3 border-l-2 border-met-gold/40">
+            <div className="bg-stone-50 dark:bg-neutral-900 rounded-2xl p-5 space-y-3 border border-stone-200 dark:border-neutral-800">
               <h3 className="font-semibold text-stone-900 dark:text-neutral-100 text-sm">Tips for best results</h3>
               <ul className="space-y-2 text-sm text-stone-600 dark:text-neutral-300">
                 <li className="flex items-start gap-2">
-                  <span className="text-met-red dark:text-met-gold">✓</span>
+                  <Check className="w-4 h-4 text-met-red dark:text-met-gold flex-shrink-0 mt-0.5" strokeWidth={2} />
                   <span>Get close to the artwork for a clear shot</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-met-red dark:text-met-gold">✓</span>
+                  <Check className="w-4 h-4 text-met-red dark:text-met-gold flex-shrink-0 mt-0.5" strokeWidth={2} />
                   <span>Avoid glare and reflections on glass</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-met-red dark:text-met-gold">✓</span>
+                  <Check className="w-4 h-4 text-met-red dark:text-met-gold flex-shrink-0 mt-0.5" strokeWidth={2} />
                   <span>Include the full artwork in the frame</span>
                 </li>
               </ul>
@@ -258,7 +259,7 @@ export default function ScanPage() {
                     <div className="w-16 h-16 border-4 border-white/30 border-t-white 
                                     rounded-full animate-spin" />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-2xl">🔍</span>
+                      <Search className="w-6 h-6 text-white" strokeWidth={1.5} />
                     </div>
                   </div>
                   <p className="font-semibold text-lg mb-2">Identifying artwork...</p>
@@ -273,7 +274,7 @@ export default function ScanPage() {
             {error && (
               <div className="bg-red-50 rounded-2xl p-5 border border-red-100">
                 <div className="flex items-start gap-3">
-                  <div className="text-2xl">⚠️</div>
+                  <AlertTriangle className="w-6 h-6 text-red-500 flex-shrink-0" strokeWidth={1.5} />
                   <div>
                     <h3 className="font-semibold text-red-800 mb-1">Identification failed</h3>
                     <p className="text-sm text-red-600">{error}</p>
@@ -293,7 +294,7 @@ export default function ScanPage() {
             {notArtwork && (
               <div className="bg-amber-50 rounded-2xl p-5 border border-amber-100">
                 <div className="flex items-start gap-3">
-                  <div className="text-2xl">🤔</div>
+                  <HelpCircle className="w-6 h-6 text-amber-500 flex-shrink-0" strokeWidth={1.5} />
                   <div>
                     <h3 className="font-semibold text-amber-800 mb-1">Not recognized as artwork</h3>
                     <p className="text-sm text-amber-600">{notArtwork}</p>
@@ -421,7 +422,7 @@ export default function ScanPage() {
             {/* No results */}
             {results && results.length === 0 && !notArtwork && (
               <div className="bg-stone-50 dark:bg-neutral-900 rounded-2xl p-6 text-center">
-                <div className="text-4xl mb-3">🔍</div>
+                <Search className="w-10 h-10 text-stone-400 dark:text-neutral-500 mb-3" strokeWidth={1.5} />
                 <h3 className="font-semibold text-stone-900 mb-2">No matches found</h3>
                 <p className="text-sm text-stone-500 dark:text-neutral-400 mb-4">
                   We couldn&apos;t find this artwork in the Met collection. 
