@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { prefetchAudioGuide } from '@/lib/prefetch-audio';
+import { Camera, Search, Map, Heart, Shuffle, Palette } from 'lucide-react';
 
 interface Artwork {
   objectID: number;
@@ -150,7 +151,7 @@ function FeaturedObject() {
   if (error || !displayedObject) {
     return (
       <div className="text-center py-12 space-y-4">
-        <div className="text-4xl">🎨</div>
+        <Palette className="w-10 h-10 text-stone-400 dark:text-neutral-500" strokeWidth={1.5} />
         <div className="space-y-2">
           <h3 className="font-semibold text-stone-900 dark:text-neutral-100">
             Unable to load artwork
@@ -189,9 +190,7 @@ function FeaturedObject() {
                      active:scale-95"
           aria-label="Shuffle featured artwork"
         >
-          <span className={`transition-transform duration-500 ${shuffling ? 'rotate-[360deg]' : ''}`}>
-            🔀
-          </span>
+          <Shuffle className={`w-4 h-4 transition-transform duration-500 ${shuffling ? 'rotate-[360deg]' : ''}`} strokeWidth={1.5} />
           <span>Shuffle</span>
         </button>
       </div>
@@ -300,7 +299,7 @@ export default function Home() {
                                           border border-met-gold/20 dark:border-neutral-800 
                                           hover:bg-stone-100 dark:hover:bg-neutral-800 hover:border-met-gold/40 transition-all">
           <div className="flex items-center gap-3">
-            <span className="text-xl">❤️</span>
+            <Heart className="w-5 h-5 text-met-red dark:text-met-gold" strokeWidth={1.5} />
             <span className="text-sm font-medium text-stone-700 dark:text-neutral-200">My Collection</span>
           </div>
           <svg className="w-5 h-5 text-stone-400 dark:text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -310,44 +309,38 @@ export default function Home() {
 
         {/* Quick actions */}
         <nav className="mt-6 grid grid-cols-3 gap-3">
-          <Link 
+          <Link
             href="/scan"
-            className="p-4 bg-gradient-to-br from-met-red/5 to-met-red/10
-                       dark:from-met-gold/10 dark:to-met-gold/20
-                       hover:from-met-red/10 hover:to-met-red/15
-                       dark:hover:from-met-gold/15 dark:hover:to-met-gold/25
-                       rounded-2xl text-center transition-all hover:shadow-lg hover:shadow-met-red/20
-                       dark:hover:shadow-met-gold/30
-                       active:scale-95 border border-met-red/20 dark:border-met-gold/30"
+            className="p-4 bg-white dark:bg-neutral-900 rounded-2xl text-center transition-all
+                       hover:shadow-md active:scale-95
+                       border border-stone-200 dark:border-neutral-800
+                       hover:border-met-red/40 dark:hover:border-met-gold/40"
           >
-            <div className="text-2xl mb-2">📷</div>
+            <Camera className="w-6 h-6 mx-auto mb-2 text-met-red dark:text-met-gold" strokeWidth={1.5} />
             <span className="text-sm font-medium text-stone-700 dark:text-neutral-200">Scan</span>
             <p className="text-xs text-stone-500 dark:text-neutral-400 mt-1">Identify art</p>
           </Link>
-          <Link 
+          <Link
             href="/search"
-            className="p-4 bg-gradient-to-br from-blue-50 to-indigo-50 
-                       dark:from-blue-950 dark:to-indigo-950
-                       hover:from-blue-100 hover:to-indigo-100 
-                       dark:hover:from-blue-900 dark:hover:to-indigo-900
-                       rounded-2xl text-center transition-all hover:shadow-lg hover:shadow-blue-200/50 
-                       dark:hover:shadow-blue-900/30
-                       active:scale-95 border border-blue-100 dark:border-blue-900"
+            className="p-4 bg-white dark:bg-neutral-900 rounded-2xl text-center transition-all
+                       hover:shadow-md active:scale-95
+                       border border-stone-200 dark:border-neutral-800
+                       hover:border-met-red/40 dark:hover:border-met-gold/40"
           >
-            <div className="text-2xl mb-2">🔍</div>
+            <Search className="w-6 h-6 mx-auto mb-2 text-met-red dark:text-met-gold" strokeWidth={1.5} />
             <span className="text-sm font-medium text-stone-700 dark:text-neutral-200">Search</span>
             <p className="text-xs text-stone-500 dark:text-neutral-400 mt-1">Find artwork</p>
           </Link>
-          <Link 
+          <Link
             href="/tours"
-            className="p-4 bg-stone-100/80 dark:bg-neutral-900 
-                       hover:bg-stone-200/80 dark:hover:bg-neutral-800 rounded-2xl text-center 
-                       transition-all hover:shadow-lg hover:shadow-stone-200/50 dark:hover:shadow-black/30
-                       active:scale-95 border border-stone-200 dark:border-neutral-800"
+            className="p-4 bg-white dark:bg-neutral-900 rounded-2xl text-center transition-all
+                       hover:shadow-md active:scale-95
+                       border border-stone-200 dark:border-neutral-800
+                       hover:border-met-red/40 dark:hover:border-met-gold/40"
           >
-            <div className="text-2xl mb-2">🗺️</div>
-            <span className="text-sm font-medium text-stone-600 dark:text-neutral-300">Tours</span>
-            <p className="text-xs text-stone-400 dark:text-neutral-500 mt-1">Curated art</p>
+            <Map className="w-6 h-6 mx-auto mb-2 text-met-red dark:text-met-gold" strokeWidth={1.5} />
+            <span className="text-sm font-medium text-stone-700 dark:text-neutral-200">Tours</span>
+            <p className="text-xs text-stone-500 dark:text-neutral-400 mt-1">Curated art</p>
           </Link>
         </nav>
       </div>
